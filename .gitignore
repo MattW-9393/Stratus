@@ -1,9 +1,44 @@
+# Python
 .venv/
-.env
 *.pyc
+*.pyo
 __pycache__/
-instance/
+*.egg-info/
+dist/
+build/
+
+# Environment and secrets
+.env
+.env.*
+
+# Database
 *.db
+*.sqlite
+*.sqlite3
+
+# Flask
+instance/
+
+# Terraform
 terraform/.terraform/
+terraform/.terraform.lock.hcl
 terraform/terraform.tfvars
+terraform/*.tfvars
+terraform/*.tfstate
+terraform/*.tfstate.backup
 *.tfvars
+
+# AWS
+.aws/task-definition.json
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

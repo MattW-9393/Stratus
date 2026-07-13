@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %} — {{ entry.entry_date.strftime('%d %b %Y') }}{% endblock %}
+
+{% block content %}
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+    <h1>{{ entry.entry_date.strftime('%A, %d %B %Y') }}</h1>
+    <a href="{{ url_for('entries.dashboard') }}" class="btn btn-secondary">← Back</a>
+</div>
+
+<div class="card">
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+
+        <div>
+            <p class="text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Mood</p>
+            <p style="font-size: 2.5rem; font-weight: 700; line-height: 1; margin: 0.25rem 0;">
+                {{ entry.mood }}<span style="font-size: 1rem; color: #6b7280;">/7</span>
+            </p>
+            <p class="text-muted" style="font-size: 0.8rem;">
+                {% if entry.mood >= 6 %}Excellent
+                {% elif entry.mood >= 5 %}Good
+                {% elif entry.mood >= 4 %}Okay
+                {% elif entry.mood >= 3 %}Low
+                {% else %}Very low{% endif %}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Stress</p>
+            <p style="font-size: 2.5rem; font-weight: 700; line-height: 1; margin: 0.25rem 0;">
+                {{ entry.stress }}<span style="font-size: 1rem; color: #6b7280;">/7</span>
+            </p>
+            <p class="text-muted" style="font-size: 0.8rem;">
+                {% if entry.stress <= 2 %}None
+                {% elif entry.stress <= 3 %}Low
+                {% elif entry.stress <= 5 %}Moderate
+                {% elif entry.stress <= 6 %}High
+                {% else %}Very high{% endif %}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Well-rested</p>
+            <p style="font-size: 2.5rem; font-weight: 700; line-height: 1; margin: 0.25rem 0;">
+                {{ entry.well_rested }}<span style="font-size: 1rem; color: #6b7280;">/7</span>
+            </p>
+            <p class="text-muted" style="font-size: 0.8rem;">
+                {% if entry.well_rested >= 6 %}Fully rested
+                {% elif entry.well_rested >= 5 %}Well rested
+                {% elif entry.well_rested >= 4 %}Okay
+                {% elif entry.well_rested >= 3 %}Tired
+                {% else %}Exhausted{% endif %}
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<p class="text-muted mt-2" style="font-size: 0.8rem;">
+    Logged on {{ entry.created_at.strftime('%d %b %Y at %H:%M') }}
+</p>
+
+{% endblock %}

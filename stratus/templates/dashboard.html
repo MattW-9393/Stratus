@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %} — Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<!-- TODAY'S STATUS -->
+<div class="card">
+    {% if today_entry %}
+        <h2>Today's entry ✓</h2>
+        <div class="entry-scores" style="font-size: 0.95rem; gap: 1.5rem; color: #1a1a1a;">
+            <span>Mood <strong>{{ today_entry.mood }}</strong>/7</span>
+            <span>Stress <strong>{{ today_entry.stress }}</strong>/7</span>
+            <span>Well-rested <strong>{{ today_entry.well_rested }}</strong>/7</span>
+        </div>
+        <p class="text-muted mt-1">Logged for {{ today_entry.entry_date.strftime('%A, %d %B %Y') }}</p>
+    {% else %}
+        <h2>No entry yet today</h2>
+        <p class="text-muted mt-1">How are you feeling?</p>
+        <a href="{{ url_for('entries.new_entry') }}" class="btn btn-primary mt-2">Log today's entry</a>
+    {% endif %}
+</div>
+
+<!-- PAST ENTRIES -->
+<h2 class="mt-3">Past entries</h2>
+
+{% if entries %}
+    <div class="card" style="padding: 0;">
+        <ul class="entry-list">
+            {% for entry in entries %}
+            <li class="entry-item">
+                <span class="entry-date">
+                    {{ entry.entry_date.strftime('%d %b %Y') }}
+                </span>
+                <div class="entry-scores">
+                    <span>Mood
+                        {% if entry.mood >= 5 %}
+                            <span class="badge badge-green">{{ entry.mood }}</span>
+                        {% elif entry.mood >= 3 %}
+                            <span class="badge badge-amber">{{ entry.mood }}</span>
+                        {% else %}
+                            <span class="badge badge-red">{{ entry.mood }}</span>
+                        {% endif %}
+                    </span>
+                    <span>Stress
+                        {% if entry.stress <= 3 %}
+                            <span class="badge badge-green">{{ entry.stress }}</span>
+                        {% elif entry.stress <= 5 %}
+                            <span class="badge badge-amber">{{ entry.stress }}</span>
+                        {% else %}
+                            <span class="badge badge-red">{{ entry.stress }}</span>
+                        {% endif %}
+                    </span>
+                    <span>Rest
+                        {% if entry.well_rested >= 5 %}
+                            <span class="badge badge-green">{{ entry.well_rested }}</span>
+                        {% elif entry.well_rested >= 3 %}
+                            <span class="badge badge-amber">{{ entry.well_rested }}</span>
+                        {% else %}
+                            <span class="badge badge-red">{{ entry.well_rested }}</span>
+                        {% endif %}
+                    </span>
+                    <a href="{{ url_for('entries.view_entry', entry_id=entry.id) }}" class="btn btn-secondary" style="padding: 0.2rem 0.6rem; font-size: 0.75rem;">View</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% else %}
+    <p class="text-muted">No entries yet — log your first one above.</p>
+{% endif %}
+
+{% endblock %}
